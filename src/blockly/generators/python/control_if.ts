@@ -67,7 +67,7 @@ pythonGenerator.forBlock["controls_if"] =
       const elseCode =
         pythonGenerator.statementToCode(
           block,
-          "ELSE"
+          "DO_ELSE"
         );
 
       code += `else:\n`;
