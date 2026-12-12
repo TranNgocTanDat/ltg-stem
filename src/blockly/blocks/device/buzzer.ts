@@ -269,6 +269,21 @@ Blockly.Blocks["buzzer_play_note_"] = {
 };
 
 
+Blockly.Blocks["buzzer_play_siren"] = {
+  init() {
+    this.appendDummyInput().appendField("phát còi cảnh sát");
+
+    this.appendValueInput("TIMES").setCheck("Number");
+
+    this.appendDummyInput().appendField("lần");
+
+    this.setPreviousStatement(true);
+    this.setNextStatement(true);
+    this.setColour("#F59E0B");
+    this.setTooltip("Phát tiếng còi cảnh sát (xen kẽ 2 tần số)");
+  },
+};
+
 /**
  * =========================
  * MUTE

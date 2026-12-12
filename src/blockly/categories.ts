@@ -414,6 +414,21 @@ export const CATEGORIES: {
 
       {
         kind: "block",
+        type: "buzzer_play_siren",
+        inputs: {
+          TIMES: {
+            shadow: {
+              type: "math_number",
+              fields: {
+                NUM: 3,
+              },
+            },
+          },
+        },
+      },
+
+      {
+        kind: "block",
         type: "buzzer_mute",
       },
     ],

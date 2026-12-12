@@ -291,6 +291,36 @@ pythonGenerator.forBlock["buzzer_play_note_"] = function (
 
 /**
  * =========================================================
+ * POLICE SIREN
+ *
+ * Chỉ dùng buzzer.PlayTone — hàm firmware CÓ trên mạch
+ * (SetBPM / play_melody / PlayNote / PlayMute / SetBuzzer
+ * firmware hiện tại không có, đã xác nhận 2026-12-12).
+ *
+ * Còi cảnh sát = xen kẽ 2 tần số 700Hz / 1400Hz,
+ * mỗi tone 250ms, lặp TIMES lần.
+ * =========================================================
+ */
+pythonGenerator.forBlock["buzzer_play_siren"] = function (
+  block: Blockly.Block
+) {
+  const times =
+    pythonGenerator.valueToCode(
+      block,
+      "TIMES",
+      3
+    ) || "3";
+
+  return (
+    `for _ in range(${times}):\n` +
+    `    await buzzer.PlayTone(700, 250, 3)\n` +
+    `    await buzzer.PlayTone(1400, 250, 3)\n`
+  );
+};
+
+
+/**
+ * =========================================================
  * MUTE
  *
  * Firmware:
