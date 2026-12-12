@@ -107,8 +107,11 @@ const NOTE_LENGTH_MAP: Record<string, string> = {
 pythonGenerator.forBlock["buzzer_set"] = function (
   block: Blockly.Block
 ) {
+  // Dropdown STATE trong block định nghĩa là "1" (bật) / "0" (tắt),
+  // nên phải so với "1" — trước đây so với "ON" nên không bao giờ
+  // đúng, bật hay tắt đều sinh ra SetBuzzer(False, 3).
   const state =
-    block.getFieldValue("STATE") === "ON"
+    block.getFieldValue("STATE") === "1"
       ? "True"
       : "False";
 
